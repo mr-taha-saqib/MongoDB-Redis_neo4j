@@ -1,0 +1,62 @@
+{
+  "users": {
+    "_id": "ObjectId",
+    "name": "string",
+    "email": "string",
+    "password_hash": "string",
+    "events_created": ["ObjectId"],  // references to events
+    "tickets": ["ObjectId"]          // references to tickets
+  },
+  "locations": {
+    "_id": "ObjectId",
+    "name": "string",
+    "city": "string",
+    "capacity": "int",
+    "coordinates": {
+      "latitude": "double",
+      "longitude": "double"
+    }
+  },
+  "events": {
+    "_id": "ObjectId",
+    "name": "string",
+    "type": "string",  // e.g. conference, concert
+    "location_id": "ObjectId",  // reference to location
+    "categories": ["string"],
+    "schedule": {
+      "date": "date",
+      "subject": "string"
+    },
+    "date": "date",
+    "tickets": [
+      {
+        "name": "string",
+        "price": "double",
+        "color": "string"
+      }
+    ],
+    "details": "mixed",  // varies by event type
+    "created_at": "date",
+    "updated_at": "date"
+  },
+  "tickets": {
+    "_id": "ObjectId",
+    "event_id": "ObjectId",
+    "user_id": "ObjectId",
+    "type": "string",
+    "price": "double",
+    "currency": "string",
+    "status": "string",  // reserved, completed, cancelled
+    "purchase_date": "date",
+    "qr_code": "binary"
+  },
+  "transactions": {
+    "_id": "ObjectId",
+    "ticket_id": "ObjectId",
+    "amount": "double",
+    "currency": "string",
+    "status": "string",
+    "payment_method": "string",
+    "transaction_date": "date"
+  }
+}
